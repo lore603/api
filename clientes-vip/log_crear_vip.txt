@@ -1,0 +1,7 @@
+Array
+(
+    [nombre] => ljh
+    [gmail] => @
+    [telefono] => 234
+    [detalles] => 
+)

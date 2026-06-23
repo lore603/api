@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: A4 landscape; margin: 0.8cm; }
+        body { font-family: 'Helvetica', sans-serif; color: #333; background: #fff; margin: 0; }
+        
+        .chart-container {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            background: #fdfdfd;
+        }
+
+        .chart-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #1e4668;
+            margin-bottom: 20px;
+            border-left: 4px solid #e67e22;
+            padding-left: 10px;
+        }
+
+        /* Contenedor de la evolución diaria */
+        .evolution-wrapper {
+            width: 100%;
+            display: table;
+            border-spacing: 15px 0;
+        }
+
+        .day-column {
+            display: table-cell;
+            vertical-align: bottom;
+            text-align: center;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 5px;
+        }
+
+        /* Grupo de 3 barras */
+        .bar-group {
+            white-space: nowrap;
+            height: 100px; /* Altura máxima de la gráfica */
+            position: relative;
+        }
+
+        .bar {
+            display: inline-block;
+            width: 18px; /* Ancho de cada barrita */
+            margin: 0 2px;
+            border-radius: 3px 3px 0 0;
+            position: relative;
+        }
+
+        /* Cantidades sobre las barras */
+        .bar-value {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 6.5pt;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .day-label {
+            margin-top: 8px;
+            font-size: 8pt;
+            font-weight: bold;
+            color: #64748b;
+        }
+
+        /* Colores de las barras */
+        .bg-venta { background-color: #27ae60; } /* Verde */
+        .bg-fiado { background-color: #e67e22; } /* Naranja */
+        .bg-pinas { background-color: #3498db; } /* Azul */
+
+        /* Leyenda */
+        .legend {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 8pt;
+        }
+        .legend-item { display: inline-block; margin: 0 10px; }
+        .dot { height: 8px; width: 8px; display: inline-block; border-radius: 50%; margin-right: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="chart-container">
+    <div class="chart-title">EVOLUCIÓN DIARIA POR CONCEPTO (VENTAS, FIADO Y PRODUCTOS)</div>
+
+    <div class="evolution-wrapper">
+        
+        <div class="day-column">
+            <div class="bar-group">
+                <div class="bar bg-venta" style="height: 70px;">
+                    <span class="bar-value">$19.5k</span>
+                </div>
+                <div class="bar bg-fiado" style="height: 35px;">
+                    <span class="bar-value">$3.2k</span>
+                </div>
+                <div class="bar bg-pinas" style="height: 25px;">
+                    <span class="bar-value">$1.5k</span>
+                </div>
+            </div>
+            <div class="day-label">29/04</div>
+        </div>
+
+        <div class="day-column">
+            <div class="bar-group">
+                <div class="bar bg-venta" style="height: 90px;">
+                    <span class="bar-value">$34.1k</span>
+                </div>
+                <div class="bar bg-fiado" style="height: 10px;">
+                    <span class="bar-value">$0</span>
+                </div>
+                <div class="bar bg-pinas" style="height: 10px;">
+                    <span class="bar-value">$0</span>
+                </div>
+            </div>
+            <div class="day-label">30/04</div>
+        </div>
+
+        </div>
+
+    <div class="legend">
+        <span class="legend-item"><span class="dot bg-venta"></span> Venta Directa</span>
+        <span class="legend-item"><span class="dot bg-fiado"></span> Fiado</span>
+        <span class="legend-item"><span class="dot bg-pinas"></span> Piñas / Cris</span>
+    </div>
+</div>
+
+</body>
+</html>
